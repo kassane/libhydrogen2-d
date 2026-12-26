@@ -1,0 +1,99 @@
+{
+	"name": "hydrogen2-d",
+	"description": "D bindings for libhydrogen2",
+	"license": "MIT",
+	"version": "0.1.0",
+	"toolchainRequirements": {
+		"frontend": ">=2.111.0"
+	},
+	"authors": [
+		"Matheus C. França"
+	],
+	"targetPath": "build",
+	"buildTypes": {
+		"debug": {
+			"buildOptions": [
+				"debugMode",
+				"debugInfo",
+				"debugInfoC"
+			]
+		},
+		"unittest": {
+			"buildOptions": [
+				"debugMode",
+				"debugInfo",
+				"unittests"
+			]
+		},
+		"release": {
+			"buildOptions": [
+				"releaseMode",
+				"inline",
+				"optimize"
+			]
+		},
+		"release-nobounds": {
+			"buildOptions": [
+				"releaseMode",
+				"inline",
+				"noBoundsCheck",
+				"optimize"
+			]
+		},
+		"release-betterc": {
+			"buildOptions": [
+				"releaseMode",
+				"inline",
+				"noBoundsCheck",
+				"optimize",
+				"betterC"
+			]
+		}
+	},
+	"libs": [
+		"hydrogen2"
+	],
+	"lflags-linux": [
+		"-L$PACKAGE_DIR/build"
+	],
+	"lflags-osx": [
+		"-L$PACKAGE_DIR/build"
+	],
+	"lflags-windows": [
+		"/LIBPATH:$PACKAGE_DIR\\build"
+	],
+	"dflags": [
+		"-preview=all",
+		"-P-I$PACKAGE_DIR/libhydrogen2-main",
+		"-P-DHYDRO_TAGBYTES=$HYDRO_TAGBYTES"
+	],
+	"preBuildCommands-linux": [
+		"mkdir -p $PACKAGE_DIR/build",
+		"curl -sLO https://github.com/jedisct1/libhydrogen2/archive/refs/heads/main.tar.gz",
+		"tar xzf main.tar.gz",
+		"rm main.tar.gz",
+		"gcc -std=c99 -O3 -fPIE -DHYDRO_TAGBYTES=$HYDRO_TAGBYTES -I$PACKAGE_DIR/libhydrogen2-main -c -o $PACKAGE_DIR/build/hydrogen.o $PACKAGE_DIR/libhydrogen2-main/hydrogen.c",
+		"ar rcs $PACKAGE_DIR/build/libhydrogen2.a $PACKAGE_DIR/build/*.o",
+		"rm $PACKAGE_DIR/build/*.o"
+	],
+	"preBuildCommands-osx": [
+		"mkdir -p $PACKAGE_DIR/build $PACKAGE_DIR/include",
+		"curl -sLO https://github.com/jedisct1/libhydrogen2/archive/refs/heads/main.tar.gz",
+		"tar xzf main.tar.gz",
+		"rm main.tar.gz",
+		"clang -std=c99 -O3 -fPIE -DHYDRO_TAGBYTES=$HYDRO_TAGBYTES -I$PACKAGE_DIR/libhydrogen2-main -c -o $PACKAGE_DIR/build/hydrogen.o $PACKAGE_DIR/libhydrogen2-main/hydrogen.c",
+		"ar rcs $PACKAGE_DIR/build/libhydrogen2.a $PACKAGE_DIR/build/*.o",
+		"rm $PACKAGE_DIR/build/*.o"
+	],
+	"preBuildCommands-windows": [
+		"powershell -Command \"mkdir -Force $PACKAGE_DIR\\build\"",
+		"powershell -Command \"(New-Object Net.WebClient).DownloadFile('https://github.com/jedisct1/libhydrogen2/archive/refs/heads/main.zip', 'libhydrogen2.zip')\"",
+		"powershell -Command \"Expand-Archive -Path libhydrogen2.zip -DestinationPath . -Force; Remove-Item libhydrogen2.zip\"",
+		"powershell -Command \"cl.exe /c /W0 /DHYDRO_TAGBYTES=$HYDRO_TAGBYTES  /I$PACKAGE_DIR\\libhydrogen2-main /Fo:$PACKAGE_DIR\\build\\hydrogen.obj $PACKAGE_DIR\\libhydrogen2-main\\hydrogen.c /nologo\"",
+		"powershell -Command \"lib.exe /OUT:$PACKAGE_DIR\\build\\hydrogen2.lib $PACKAGE_DIR\\build\\*.obj\"",
+		"powershell -Command \"Remove-Item $PACKAGE_DIR\\build\\*.obj\""
+	],
+	"environments": {
+		"HYDRO_TAGBYTES": "32"
+	}
+}

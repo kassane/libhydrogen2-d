@@ -1,0 +1,11 @@
+{
+	"name": "secretbox-example",
+	"description": "Encrypts and decrypts a message with hydrogen2-d",
+	"license": "MIT",
+	"targetPath": "build",
+	"dependencies": {
+		"hydrogen2-d": {
+			"path": "../.."
+		}
+	}
+}

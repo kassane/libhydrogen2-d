@@ -1,0 +1,11 @@
+{
+	"name": "pair-example",
+	"description": "Pairs two devices and reconnects them with hydrogen2-d",
+	"license": "MIT",
+	"targetPath": "build",
+	"dependencies": {
+		"hydrogen2-d": {
+			"path": "../.."
+		}
+	}
+}
