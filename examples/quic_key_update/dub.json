@@ -1,0 +1,11 @@
+{
+	"name": "quic-key-update-example",
+	"description": "Ratchets session keys like QUIC across several threads with hydrogen2-d",
+	"license": "MIT",
+	"targetPath": "build",
+	"dependencies": {
+		"hydrogen2-d": {
+			"path": "../.."
+		}
+	}
+}

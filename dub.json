@@ -88,10 +88,11 @@
 	"preBuildCommands-windows": [
 		"powershell -Command \"mkdir -Force $PACKAGE_DIR\\build\"",
 		"powershell -Command \"(New-Object Net.WebClient).DownloadFile('https://github.com/jedisct1/libhydrogen2/archive/refs/heads/main.zip', 'libhydrogen2.zip')\"",
-		"powershell -Command \"Expand-Archive -Path libhydrogen2.zip -DestinationPath . -Force; Remove-Item libhydrogen2.zip\"",
-		"powershell -Command \"cl.exe /c /W0 /DHYDRO_TAGBYTES=$HYDRO_TAGBYTES  /I$PACKAGE_DIR\\libhydrogen2-main /Fo:$PACKAGE_DIR\\build\\hydrogen.obj $PACKAGE_DIR\\libhydrogen2-main\\hydrogen.c /nologo\"",
-		"powershell -Command \"lib.exe /OUT:$PACKAGE_DIR\\build\\hydrogen2.lib $PACKAGE_DIR\\build\\*.obj\"",
-		"powershell -Command \"Remove-Item $PACKAGE_DIR\\build\\*.obj\""
+		"powershell -Command \"tar -xf libhydrogen2.zip\"",
+		"powershell -Command \"Remove-Item libhydrogen2.zip\"",
+		"powershell -Command \"cl.exe /c /W0 /DHYDRO_TAGBYTES=$HYDRO_TAGBYTES /I$PACKAGE_DIR\\libhydrogen2-main /Fo$PACKAGE_DIR\\build\\hydrogen.obj $PACKAGE_DIR\\libhydrogen2-main\\hydrogen.c /nologo\"",
+		"powershell -Command \"lib.exe /OUT:$PACKAGE_DIR\\build\\hydrogen2.lib $PACKAGE_DIR\\build\\hydrogen.obj\"",
+		"powershell -Command \"Remove-Item $PACKAGE_DIR\\build\\hydrogen.obj\""
 	],
 	"environments": {
 		"HYDRO_TAGBYTES": "32"
